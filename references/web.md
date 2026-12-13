@@ -1,23 +1,26 @@
 # Liquid Glass for Web: Performance-First
 
-## Contents
-0. Reality check
-1. Adoption workflow
-2. Performance budget
-3. Layer separation
-4. Tokens and surfaces
-5. Geometry
-6. Typography and content
-7. Controls, dialogs, hit areas
-8. Verification
-9. Anti-patterns
-10. References
+> Hand-written companion to `SKILL.md`. Load it when the target is a website, web app, HTML/CSS, React, or Tailwind. For build steps, see `references/web-build.md`. For every number, see `references/tokens.md`.
 
-## 0. Reality check
+## Contents
+
+Reality check
+Adoption workflow
+Performance budget
+Layer separation
+Tokens and surfaces
+Geometry
+Typography and content
+Controls, dialogs, and hit areas
+Verification
+Anti-patterns
+References
+
+## Reality check
 
 CSS `backdrop-filter` is a frosted-glass approximation. It cannot reproduce native refraction, specular rim light, or adaptive tinting, and it does not use the optimized OS compositor path. Never claim pixel-authentic native Liquid Glass on the web. Design for a cheap, legible approximation.
 
-## 1. Adoption workflow
+## Adoption workflow
 
 Do not reinvent the interface. Follow this order:
 
@@ -27,7 +30,7 @@ Do not reinvent the interface. Follow this order:
 4. Apply glass only to functional-layer surfaces within the budget in section 2.
 5. Verify with section 8. Fix failures before adding more glass.
 
-## 2. Performance budget (hard rules)
+## Performance budget
 
 `backdrop-filter` re-rasterizes everything painted underneath on every frame. Cost scales with glass area × blur radius, and is worst on iOS Safari.
 
@@ -46,13 +49,13 @@ Do not reinvent the interface. Follow this order:
 - `saturate()` ≤ 150%.
 - Prefer opaque or near-opaque surfaces (alpha ≥ 0.85) so blur is a subtle enhancement, not a legibility requirement.
 
-## 3. Layer separation
+## Layer separation
 
 - Glass only on the functional layer: floating nav, toolbars, grouped action capsules, segmented controls, search pills, primary actions, sheets, popovers, toasts.
 - Content layer stays clean: grouped lists, hairline dividers, tabular numbers, generous padding. No glass, no heavy shadows.
 - Avoid gratuitous KPI card grids, rainbow gradient avatars, and pulsing badges unless data density genuinely requires them. Prefer one typographic telemetry line and clickable rows.
 
-## 4. Tokens and surfaces
+## Tokens and surfaces
 
 Declare the scheme early and on `:root`/`html` (not `body`):
 
@@ -60,40 +63,7 @@ Declare the scheme early and on `:root`/`html` (not `body`):
 <meta name="color-scheme" content="light dark">
 ```
 
-```css
-:root {
-  color-scheme: light dark;
-  --canvas: #f2f3f7;
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-bg-solid: #f5f6f8;
-  --glass-border: rgba(15, 23, 42, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --scroll-edge: rgba(242, 243, 247, 0.96);
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #4b5563;
-  --accent: #0071e3;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #0b0d12;
-    --glass-bg: rgba(22, 26, 36, 0.85);
-    --glass-bg-solid: #161a24;
-    --glass-border: rgba(255, 255, 255, 0.11);
-    --glass-highlight: rgba(255, 255, 255, 0.14);
-    --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    --scroll-edge: rgba(11, 13, 18, 0.96);
-    --text-primary: #f5f5f7;
-    --text-secondary: #d1d5db;
-    --text-muted: #98989d;
-    --accent: #0a84ff;
-  }
-}
-```
-
-Every surface token must have light and dark values, including scroll-edge and ambient canvas. No light-only hardcoded colors.
+The full token set lives in `assets/liquid-glass.css` and is tabled in `references/tokens.md › Tokens in assets/liquid-glass.css`. Every surface token has light and dark values, including scroll-edge and ambient canvas. No light-only hardcoded colors.
 
 Base surface is opaque first; blur is an enhancement only where supported:
 
@@ -118,9 +88,9 @@ Base surface is opaque first; blur is an enhancement only where supported:
 }
 .glass-capsule:active { transform: scale(0.97); }
 
-/* Prominent action: opaque gradient, no backdrop blur needed */
+/* Prominent action: opaque fill, no backdrop blur needed */
 .glass-prominent {
-  background: linear-gradient(180deg, #0a84ff, #0071e3);
+  background: var(--accent-fill);
   color: #fff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 113, 227, 0.32);
 }
@@ -185,7 +155,7 @@ Do not stack a blurred mask under a blurred toolbar. Pick one cheap technique:
 
 Static gradients only. Never animate them.
 
-## 5. Geometry
+## Geometry
 
 Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 
@@ -201,14 +171,14 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Edge-to-edge content: let content extend under floating bars; add `scroll-padding` so nothing is obscured.
 - Adaptability: test narrow and wide widths. Sidebars collapse to top/bottom bars; inset sheets become full-screen on small viewports. Use container queries where component width varies independently of viewport.
 
-## 6. Typography and content
+## Typography and content
 
 - System stack: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif`; headings `letter-spacing: -0.025em`.
 - Section headers in Title Case, never ALL CAPS.
 - `font-variant-numeric: tabular-nums` on metrics, counts, quotas, timestamps.
 - Text on glass must meet WCAG AA over the worst-case busy backdrop. If it can't be guaranteed, raise surface opacity.
 
-## 7. Controls, dialogs, and hit areas
+## Controls, dialogs, and hit areas
 
 - Minimum hit target 44×44px for every interactive glass control (pad the hit area, not the visual).
 - Icon-only controls require `aria-label`.
@@ -216,7 +186,7 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Non-modal panels/menus/toasts: use the `popover` attribute, not `<dialog>`.
 - Style native `<option>` elements for both modes. Use `accent-color` for native checkboxes/radios/sliders.
 
-## 8. Verification (required before shipping)
+## Verification
 
 1. Count visible `backdrop-filter` elements: ≤ 2, total area < 20% of viewport.
 2. Scroll with fixed glass visible on a real iOS Safari device and a mid-tier Android: no jank (desktop FPS meter is a secondary signal only).
@@ -226,7 +196,7 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 6. Narrow/wide viewport pass; safe-area insets respected.
 7. Confirm no animation touches `filter`, `backdrop-filter`, or `background-color` on glass.
 
-## 9. Anti-patterns
+## Anti-patterns
 
 - Glass sidebar + glass toolbar + glass cards simultaneously.
 - `blur(24px) saturate(190%)` on large surfaces.
@@ -237,7 +207,7 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Sub-44px hit targets, missing focus rings, missing safe-area insets.
 - Claiming native refraction fidelity from CSS filters.
 
-## 10. References
+## References
 
 - Apple Human Interface Guidelines — Liquid Glass and Materials
 - Apple Technology Overviews — Liquid Glass; Adopting Liquid Glass

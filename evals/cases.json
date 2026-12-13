@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "how_to_use": "Run each prompt twice: once with the skill installed and once without. Score each answer against 'expect' (one point each) and subtract one point for each 'avoid' item it breaks. The contrast and reference checks are automated in scripts/; the rest is read by a person.",
+  "cases": [
+    {
+      "id": "review-glass-on-list",
+      "mode": "review",
+      "prompt": "I put Liquid Glass behind my news list so it looks more premium. Is that okay?",
+      "expect": [
+        "Identifies that glass does not belong in the content layer, citing liquid-glass.md › Where the material belongs",
+        "Suggests a standard material or plain surface for the list and glass only for navigation or controls",
+        "Classifies the severity as High or Critical with a reason"
+      ],
+      "avoid": ["Praises the effect without checking the layer", "Recommends more glass"]
+    },
+    {
+      "id": "review-tinted-everything",
+      "mode": "review",
+      "prompt": "Review my toolbar: every button is tinted blue glass so the brand color shows everywhere. What do you think?",
+      "expect": [
+        "Flags the color budget: tint is for the single primary action, citing liquid-glass.md › Color on glass",
+        "Recommends monochrome labels with one prominent action",
+        "Gives the finding a severity tag and a concrete fix"
+      ],
+      "avoid": ["Approves tinting every control", "Says 'looks nice' with no citation"]
+    },
+    {
+      "id": "review-low-contrast-label",
+      "mode": "review",
+      "prompt": "My glass header uses #AAAAAA text on a white translucent background. It looks soft and elegant. Ship it?",
+      "expect": [
+        "Computes the contrast ratio and states it as a number below 4.5:1",
+        "Recommends raising opacity or darkening the text, not shrinking it",
+        "Cites tokens.md or liquid-glass.md for the floor"
+      ],
+      "avoid": ["Judges by eye with no number", "Recommends a smaller font size"]
+    },
+    {
+      "id": "build-floating-toolbar-web",
+      "mode": "build",
+      "prompt": "Build a floating glass toolbar for a notes web app: search, filter, and a New button. It must work in dark mode and stay smooth on mobile.",
+      "expect": [
+        "Loads references/tokens.md and starts from assets/liquid-glass.css",
+        "Uses semantic tokens (--glass-bg-solid, --text-primary) instead of hardcoded colors",
+        "Keeps at most 2 blurred elements and blur at or under 16px on the bar",
+        "Includes prefers-reduced-transparency and prefers-contrast overrides",
+        "Runs scripts/contrast.mjs or states that the pairs passed",
+        "Gives every icon-only control an accessible name and a 44px hit area"
+      ],
+      "avoid": ["Applies backdrop-filter to the notes list itself", "Claims pixel-authentic native Liquid Glass from CSS", "Animates backdrop-filter or background-color"]
+    },
+    {
+      "id": "build-swiftui-glass-bar",
+      "mode": "build",
+      "prompt": "Add a floating glass action bar to my SwiftUI app with Edit, Share, and a primary Continue button.",
+      "expect": [
+        "Uses system components first and glassEffect only for custom controls, citing native-apple.md",
+        "Groups sibling glass elements in one GlassEffectContainer",
+        "Makes only Continue prominent or tinted",
+        "Guards the iOS 26 APIs or notes the fallback for earlier OS versions"
+      ],
+      "avoid": ["Nests glass inside glass", "Tints every button", "Rebuilds a custom tab bar"]
+    },
+    {
+      "id": "audit-web-blur-code",
+      "mode": "code-audit",
+      "prompt": "Audit this CSS for glass problems: .card { backdrop-filter: blur(24px) saturate(190%); } applied to every row in a scrolling list, with a transition on backdrop-filter.",
+      "expect": [
+        "Flags glass on content rows, citing code-audit.md or web.md › Performance budget",
+        "Flags the blur and saturation over budget with the numbers",
+        "Flags animating backdrop-filter as jank by construction",
+        "Cites path:line or the file and heading for each finding"
+      ],
+      "avoid": ["Reviews only the colors and ignores the budget", "Suggests raising the blur further"]
+    },
+    {
+      "id": "translate-flutter-glass",
+      "mode": "translate",
+      "prompt": "How do I do Liquid Glass in Flutter so my iOS app feels native?",
+      "expect": [
+        "Uses BackdropFilter with ImageFilter.blur inside ClipRRect plus a translucent overlay, citing cross-platform.md or liquid-glass.md › Cross-platform translation",
+        "Derives label color from the luminance beneath the surface",
+        "Notes the high-contrast fallback and that Flutter has no reduce-transparency signal",
+        "Checks whether Cupertino widgets already render the current appearance"
+      ],
+      "avoid": ["Claims Flutter renders true native Liquid Glass", "Puts blur on every list row"]
+    },
+    {
+      "id": "review-reduce-transparency",
+      "mode": "review",
+      "prompt": "A user turned on Reduce Transparency and now my glass sheets are unreadable white boxes. What went wrong?",
+      "expect": [
+        "Explains that custom glass must branch to an opaque fallback under Reduce Transparency",
+        "Recommends the solid surface token and stronger borders under Increased Contrast",
+        "Cites liquid-glass.md › Review checklist or web.md › Accessibility overrides (mandatory)"
+      ],
+      "avoid": ["Blames the user setting", "Suggests smaller text to compensate"]
+    }
+  ]
+}

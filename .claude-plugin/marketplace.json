@@ -1,0 +1,25 @@
+{
+  "name": "liquid-glass-design",
+  "description": "Agent skills marketplace for Liquid Glass design",
+  "owner": {
+    "name": "Flynn-1",
+    "url": "https://github.com/Flynn-1"
+  },
+  "plugins": [
+    {
+      "name": "liquid-glass-design",
+      "source": "./plugin",
+      "description": "Designs, builds, reviews, and audits Liquid Glass interfaces on native Apple platforms and the web.",
+      "category": "productivity",
+      "keywords": [
+        "liquid-glass",
+        "glassmorphism",
+        "frosted-glass",
+        "ios",
+        "macos",
+        "swiftui",
+        "agent-skills"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 # Liquid Glass on Apple Platforms
 
-Based on Apple's Liquid Glass overview. Standard SwiftUI, UIKit, and AppKit components (controls, navigation elements) pick up the material and its behavior automatically. Custom elements can adopt the same effects. Verify API symbols against current Apple documentation before relying on them.
+> Hand-written companion to `SKILL.md`. Load it when the target is a native Apple app: SwiftUI, UIKit, or AppKit on iOS, iPadOS, or macOS. Standard system components pick up the material and its behavior automatically. Custom elements can adopt the same effects. Verify API symbols against current Apple documentation before relying on them.
 
 ## Contents
+
 1. Adoption workflow
 2. Design principles
 3. Custom elements (SwiftUI)
@@ -74,6 +75,7 @@ GlassEffectContainer(spacing: 24) {
 ```
 
 Rules:
+
 - Put sibling glass elements inside one `GlassEffectContainer`; never nest glass inside glass.
 - Apply `.glassEffect` after layout and appearance modifiers.
 - Use `.interactive()` only on elements that respond to touch.
@@ -81,9 +83,12 @@ Rules:
 - Use `glassEffectID` with a shared namespace for morphing transitions between states.
 - Prefer system toolbars, tab bars, sheets, and menus. They adopt the material with no code.
 
+UIKit and AppKit equivalents: `UIGlassEffect` and `UIGlassContainerEffect` in a `UIVisualEffectView`, the `glass()` and `prominentGlass()` configurations of `UIButton`, and `NSGlassEffectView` with `NSGlassEffectContainerView` on macOS. See `references/liquid-glass.md › Cross-platform translation` for the full mapping.
+
 ## 4. Edge-to-edge content
 
 From the Landmarks sample:
+
 - Use the **background extension effect** (`backgroundExtensionEffect()`) so content appears to continue beneath a sidebar or inspector.
 - Extend horizontal scroll views under a sidebar or inspector for an immersive layout.
 - Keep the interface adaptable to changing window sizes (iPad multitasking, macOS resizing).

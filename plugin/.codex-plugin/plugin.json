@@ -1,0 +1,33 @@
+{
+  "name": "liquid-glass-design",
+  "description": "Designs, builds, reviews, and audits Liquid Glass interfaces on native Apple platforms and the web.",
+  "author": {
+    "name": "Flynn-1"
+  },
+  "license": "MIT",
+  "keywords": [
+    "liquid-glass",
+    "glassmorphism",
+    "frosted-glass",
+    "ios",
+    "macos",
+    "swiftui",
+    "accessibility",
+    "backdrop-filter",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Liquid Glass Design by Flynn-1",
+    "shortDescription": "Liquid Glass design, build, and audit",
+    "longDescription": "An AI specialist for Apple's Liquid Glass material. Designs and builds glass interfaces on SwiftUI, UIKit, and AppKit with the true system material, and on the web with a performance-first backdrop-filter approximation. Covers layer separation, variants, color budget, concentric geometry, accessibility states, and code audits for glass misuse. Translates the material for Flutter, React Native, Tauri, and Electron.",
+    "category": "Productivity",
+    "developerName": "Flynn-1",
+    "logo": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Build a floating glass toolbar for my SwiftUI app.",
+      "Review this screen for Liquid Glass misuse.",
+      "Add a frosted-glass header to this React app, keeping it performant."
+    ]
+  }
+}

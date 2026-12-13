@@ -1,0 +1,19 @@
+{
+  "name": "liquid-glass-design",
+  "interface": {
+    "displayName": "Liquid Glass Design"
+  },
+  "plugins": [
+    {
+      "name": "liquid-glass-design",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

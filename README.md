@@ -1,9 +1,9 @@
 # Liquid Glass Design
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Skill Version](https://img.shields.io/badge/skill-v3.0.0-blue.svg)](SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v4.0.0-blue.svg)](SKILL.md)
 
-A reusable AI agent skill for designing and building **Liquid Glass** interfaces — Apple's translucent glass material — on both native Apple platforms and the web.
+An AI agent skill for designing, building, reviewing, and auditing **Liquid Glass** interfaces — Apple's translucent glass material — on native Apple platforms, on the web, and in cross-platform frameworks.
 
 Use it whenever you want an Apple-like frosted-glass UI: glass navigation bars, floating toolbars, capsules, segmented controls, search pills, glass sheets and dialogs — without putting glass on everything.
 
@@ -25,17 +25,38 @@ The skill enforces layer separation, concentric geometry, restrained color, perf
 - On the web, enforces a hard performance budget: at most 2 visible `backdrop-filter` elements, under 20% of the viewport blurred, no blur on scrolling content, no animating blur/background/shadow.
 - On native, prefers standard system toolbars/tab bars/sheets over custom rebuilds, and removes custom backgrounds that fight the system material.
 - Runs a verification checklist (contrast, keyboard focus, 44px hit targets, safe areas, OS accessibility toggles) before calling work done.
+- Reviews and audits existing glass UI and source code through five lenses (accessibility and legibility, layer discipline, craft, interaction and performance, writing), with severity-tagged findings and cited fixes.
+- Ships a checked web stylesheet (`assets/liquid-glass.css`) and example screen, plus scripts that verify contrast ratios and internal references.
 
 ## Repository structure
 
 ```text
 Liquid-Glass-Design/
-├── SKILL.md                  # Skill entry point: routing + shared principles
+├── SKILL.md                  # The skill: stance, principles, lenses, report format, modes
+├── AGENTS.md                 # Operating manual for agents and contributors
+├── NOTICE.md                 # Origin, independence note, items not verified
 ├── README.md                 # This file
 ├── LICENSE                   # MIT License
+├── .cursorrules              # Cursor entry point
+├── GEMINI.md                 # Antigravity entry point
+├── .claude-plugin/           # Claude Code marketplace
+├── plugin/                   # Claude Code and Codex plugin: manifests, icon, skill in Markdown only
+├── assets/
+│   ├── liquid-glass.css      # Web tokens and components, light and dark
+│   └── example.html          # Self-contained example screen
+├── scripts/
+│   ├── contrast.mjs          # WCAG contrast checks and token table check
+│   ├── check-refs.mjs        # Path and citation checks
+│   └── sync-plugin.mjs       # Copies the skill into plugin/ as Markdown
+├── evals/                    # Evaluation prompts with expected and forbidden behaviors
 └── references/
+    ├── liquid-glass.md       # The material: layers, rules, variants, checklist, translation
     ├── native-apple.md       # SwiftUI / UIKit / AppKit guidance + checklist
-    └── web.md                # Web tokens, surfaces, budget + checklist
+    ├── web.md                # Web budget, geometry, controls + verification
+    ├── web-build.md          # Build track for new HTML and CSS screens
+    ├── cross-platform.md     # Apple's names in Flutter, React Native, Tauri, Electron terms
+    ├── code-audit.md         # Glass misuse patterns in code, with replacements
+    └── tokens.md             # Every value with its source class and check date
 ```
 
 ## Installation
@@ -312,6 +333,14 @@ Convert this settings screen to iOS 26 Liquid Glass style.
 Make a glass sheet/dialog for confirming an action, with Reduce Transparency support.
 ```
 
+```text
+Review this screen: I put glass behind every card. What is wrong?
+```
+
+```text
+Audit this CSS for glass problems: backdrop-filter on every list row.
+```
+
 ### How it works
 
 1. **Pick the target** — native Apple (`references/native-apple.md`), web (`references/web.md`), or both. If unclear, the agent asks one short question.
@@ -328,7 +357,7 @@ Button("Continue") { }
     .tint(.blue)
 ```
 
-Web (opaque first, blur as enhancement only):
+Web (opaque first, blur as enhancement only) — start from [`assets/liquid-glass.css`](assets/liquid-glass.css):
 
 ```css
 .glass {
@@ -343,7 +372,7 @@ Web (opaque first, blur as enhancement only):
 }
 ```
 
-See [`references/native-apple.md`](references/native-apple.md) and [`references/web.md`](references/web.md) for the full guidance, tokens, budgets, and checklists.
+See [`references/liquid-glass.md`](references/liquid-glass.md) for the material rules, [`references/native-apple.md`](references/native-apple.md) and [`references/web.md`](references/web.md) for platform guidance, and [`references/tokens.md`](references/tokens.md) for every value with its source.
 
 ## Accessibility & performance
 
