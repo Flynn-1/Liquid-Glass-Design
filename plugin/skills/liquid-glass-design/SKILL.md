@@ -1,7 +1,7 @@
 ---
 name: liquid-glass-design
 description: Designs, builds, reviews, and audits Liquid Glass interfaces — Apple's translucent glass material — on native Apple platforms (SwiftUI, UIKit, AppKit) and on the web (HTML, CSS, React, Tailwind with backdrop-filter), plus Flutter, React Native, Tauri, and Electron approximations. Use whenever the user mentions Liquid Glass, glassmorphism, frosted glass, blur, translucent bars, iOS 26 or macOS 26 style, glass navigation bars, floating toolbars, capsules, glass sheets or dialogs, or glassEffect, or wants an Apple-like translucent UI, even if they don't say "Liquid Glass". Enforces layer separation, performance budgets, opaque fallbacks, and accessibility. Do not use for data tables, long lists or content-layer styling with no glass, or for brands that are not Apple-like.
-version: 4.0.0
+version: 4.1.0
 ---
 
 # Liquid Glass Design
@@ -73,11 +73,11 @@ for web targets (or both). Unless the app is SwiftUI, UIKit, or AppKit, also loa
 
 ## Shared principles (both targets)
 
-1. **Layer separation.** Glass belongs on the functional layer: navigation, toolbars, grouped action capsules, segmented controls, search pills, primary actions, sheets, popovers, toasts. The content layer (lists, tables, cards, body text, media) stays clean and uses no glass.
+1. **Content first, clear hierarchy.** The most important content stays in focus. Glass belongs on the functional layer: navigation, toolbars, grouped action capsules, segmented controls, search pills, primary actions, sheets, popovers, toasts. The content layer (lists, tables, cards, body text, media) stays clean and uses no glass. One prominent action per view.
 2. **Never glass on glass.** Don't stack glass surfaces or put glass on every row, cell, or card.
-3. **Restrained color.** Be judicious with color in controls and navigation so content can show through. Reserve a tint or prominent fill for the single primary action.
+3. **Restrained color.** Be judicious with color in controls and navigation so content can show through. Reserve a tint or prominent fill for the single primary action and the selected state; let content supply the color.
 4. **Concentric geometry.** Inner radius = outer radius − padding (clamped at 0). Pills and capsules are fully rounded. Group related actions in one capsule; separate distinct groups with space.
-5. **Standard iconography and predictable placement.** Icon-only controls need accessible names. Don't mix icon-only and text buttons in one shared glass surface.
+5. **Standard iconography and predictable placement.** Icon-only controls need accessible names. Keep navigation, search, and the primary action in the same place on every screen and breakpoint. Don't mix icon-only and text buttons in one shared glass surface.
 6. **Legibility beats effect.** If text can't meet contrast over a busy backdrop, raise opacity rather than shrinking or lightening text.
 7. **Accessibility is mandatory.** Respect Reduce Transparency, Increase Contrast, Reduce Motion, and dark mode. Surfaces must become solid and legible under each.
 8. **Be honest about fidelity.** Native platforms render true Liquid Glass. Web `backdrop-filter` is only a frosted approximation with no refraction, specular rim light, or adaptive tinting. Never claim native fidelity from CSS.
@@ -219,7 +219,7 @@ Citation format:
 - **Glass audit.** `liquid-glass.md`, `tokens.md`, then the component surfaces in play. Use the checklist in the curated guide, and `references/code-audit.md` when you have the code. Trigger on "Liquid Glass", "glassmorphism", "frosted", "blur", or any translucent bar.
 - **Accessibility audit.** `liquid-glass.md`, `tokens.md`, `web.md`. Walk every item in Lens 1, then screen reader order and labels, keyboard-only paths, and haptic or visual doubles for audio cues.
 - **Dark mode.** `tokens.md`, `web.md`, `liquid-glass.md`. Semantic colors, softened whites, both appearances tested, no app-level appearance toggle.
-- **Code audit.** When given source code or a repository, follow `references/code-audit.md`: search, read each match, and cite `path:line` beside the guide. It covers native and web glass misuse; the lenses above still apply to the rest.
+- **Code audit.** When given source code or a repository, follow `references/code-audit.md`: search, read each match, and cite `path:line` beside the guide. It covers native and web glass misuse; the lenses above still apply to the rest. For a checklist-style audit, report each verification item as Pass, Fail, or Unverified, with the file and line for every Fail, and fix Fails before adding any new glass.
 - **App icon.** `native-apple.md`. Layered composition, clear edges, centered content, filled overlapping shapes, no text unless essential, no UI replicas, dark and tinted variants built from the light icon.
 - **Component check.** Any single glass component: a floating toolbar, a grouped capsule, a segmented control, a search pill, a sheet. Load its guide section and review against its checklist.
 
@@ -278,6 +278,8 @@ Write the review in the language the user writes in. This file stays in English 
   fixes would leave the design indistinguishable from a template, you have gone too far.
 - **Quote briefly.** Quote Apple's text in fewer than 15 words per quote, and paraphrase the rest. Do not paste whole passages from `references/liquid-glass.md` into an answer; cite the file and heading instead.
 - **Name the source class.** When you repeat a number from `references/tokens.md`, say whether it is Apple text, computed, a skill suggestion, or not verifiable here.
+- **Label house choices.** Mark any convention that is a house choice and not Apple guidance as such, so the user can change it.
+- **Report unverified honestly.** List every verification item you could not check here (real-device scroll performance, OS accessibility toggles) as Unverified. Never imply they passed.
 
 ## Source basis
 

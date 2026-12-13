@@ -5,6 +5,7 @@
 ## Contents
 
 Reality check
+Principles
 Adoption workflow
 Performance budget
 Layer separation
@@ -12,6 +13,7 @@ Tokens and surfaces
 Geometry
 Typography and content
 Controls, dialogs, and hit areas
+Security and dependencies
 Verification
 Anti-patterns
 References
@@ -20,12 +22,30 @@ References
 
 CSS `backdrop-filter` is a frosted-glass approximation. It cannot reproduce native refraction, specular rim light, or adaptive tinting, and it does not use the optimized OS compositor path. Never claim pixel-authentic native Liquid Glass on the web. Design for a cheap, legible approximation.
 
+## Principles
+
+Apple-derived (from the Liquid Glass overview and HIG themes):
+
+1. **Content first, hierarchy clear.** Glass belongs to navigation and controls only.
+2. **Harmony.** Shared radius, spacing, and type scales across every surface.
+3. **Consistency.** Same placement for navigation, search, and the primary action on every page and breakpoint.
+4. **Judicious color.** Neutral glass; tint only the primary action and selected state.
+5. **Standard iconography.** Familiar symbols, consistent size, text labels for anything unfamiliar.
+6. **Both appearances are first-class.**
+
+House conventions (sensible defaults, not Apple rules; change them if the product has its own system):
+
+- Spacing scale 4, 8, 12, 16, 20, 24px; icons 20–24px.
+- Search as a trailing pill opposite a segmented filter.
+- Title Case section headers, not ALL CAPS.
+- Destructive actions visually separated from the primary action.
+
 ## Adoption workflow
 
 Do not reinvent the interface. Follow this order:
 
 1. Inventory existing components; classify each as functional layer or content layer.
-2. Replace custom controls with native/standard elements where possible (`<button>`, `<dialog>`, `popover`, native inputs).
+2. Replace custom controls with native/standard elements where possible (`<button>`, `<a>`, `<dialog>`, `popover`, native inputs).
 3. Apply tokens, geometry, and typography from sections 4–6.
 4. Apply glass only to functional-layer surfaces within the budget in section 2.
 5. Verify with section 8. Fix failures before adding more glass.
@@ -41,13 +61,14 @@ Do not reinvent the interface. Follow this order:
 | Sheet / dialog / popover | 20px | One at a time, only while open | Remove blur when closed |
 | Full-height sidebar | Avoid glass | n/a | Use solid/translucent background; glass only on the active pill |
 
-- Total blurred area **< 20% of the viewport**. At most **2** visible `backdrop-filter` elements at once.
-- Never apply `backdrop-filter` to a scrolling container, list, table, card, or any element whose backdrop moves except the page scroll under a fixed bar.
+- Total blurred area **< 20% of the viewport**. At most **2** visible `backdrop-filter` elements at once. Count every capsule and button that sets a blur, not only the big surfaces. Capsules sitting inside an already-blurred bar should have no blur of their own.
+- **Allowed exception:** a fixed or sticky bar over content that moves only because the page scrolls beneath it. This is what a floating toolbar is.
+- **Never** apply `backdrop-filter` to a scrolling container, list, table, card, or any element whose backdrop moves for another reason (animations, carousels, video).
 - Never stack glass on glass. Never put glass on every row/cell/card.
-- Never animate `filter`, `backdrop-filter`, `background-color`, or `box-shadow` on glass. Animate only `transform` and `opacity`, briefly, on interaction.
+- Never animate `filter`, `backdrop-filter`, `background-color`, or `box-shadow` on glass. Animate only `transform` and `opacity`, briefly, on interaction. This includes hover transitions: do not write `transition: background-color` or `filter: brightness()` hover effects on glass.
 - No permanent `will-change` on glass elements.
-- `saturate()` ≤ 150%.
-- Prefer opaque or near-opaque surfaces (alpha ≥ 0.85) so blur is a subtle enhancement, not a legibility requirement.
+- `saturate()` ≤ 150%. Surface alpha ≥ 0.85, so blur is an enhancement and not a legibility requirement.
+- A backdrop dim behind a modal should be a flat translucent color. Don't blur it.
 
 ## Layer separation
 
@@ -63,7 +84,7 @@ Declare the scheme early and on `:root`/`html` (not `body`):
 <meta name="color-scheme" content="light dark">
 ```
 
-The full token set lives in `assets/liquid-glass.css` and is tabled in `references/tokens.md › Tokens in assets/liquid-glass.css`. Every surface token has light and dark values, including scroll-edge and ambient canvas. No light-only hardcoded colors.
+The full token set lives in `assets/liquid-glass.css` and is tabled in `references/tokens.md › Tokens in assets/liquid-glass.css`. Every surface token has light and dark values, including scroll-edge and ambient canvas. No light-only hardcoded colors. Respect the OS setting with `prefers-color-scheme`; don't hardcode `class="dark"`. If you add a manual theme toggle, make it override the OS default and flip `color-scheme` on the root element.
 
 Base surface is opaque first; blur is an enhancement only where supported:
 
@@ -126,6 +147,8 @@ Base surface is opaque first; blur is an enhancement only where supported:
 }
 ```
 
+Never remove an outline (`outline: none`, `focus:outline-none`) unless a visible replacement focus style is provided in the same rule.
+
 ### Scroll edge: no second blur pass
 
 Do not stack a blurred mask under a blurred toolbar. Pick one cheap technique:
@@ -168,11 +191,12 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Spacing scale: 4, 8, 12, 16, 20, 24px. Pills use `border-radius: 999px`.
 - Group related actions in one capsule; separate distinct groups with spacing; the primary CTA gets its own prominent pill at the trailing edge. Do not mix icon-only and text buttons in one shared glass background.
 - Inset sheets float from viewport edges with safe-area padding: `inset: max(16px, env(safe-area-inset-top))` etc. per edge.
-- Edge-to-edge content: let content extend under floating bars; add `scroll-padding` so nothing is obscured.
+- Edge-to-edge content: let content extend under floating bars; add `scroll-padding-top` so nothing is hidden.
 - Adaptability: test narrow and wide widths. Sidebars collapse to top/bottom bars; inset sheets become full-screen on small viewports. Use container queries where component width varies independently of viewport.
 
 ## Typography and content
 
+- Keep primary navigation in the same place on every page. **If a sidebar is hidden below a breakpoint, provide a replacement** (top bar with a menu button opening a `popover`, or a bottom bar). Never leave small screens without navigation.
 - System stack: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif`; headings `letter-spacing: -0.025em`.
 - Section headers in Title Case, never ALL CAPS.
 - `font-variant-numeric: tabular-nums` on metrics, counts, quotas, timestamps.
@@ -184,17 +208,35 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Icon-only controls require `aria-label`.
 - Modals: native `<dialog>` with `showModal()`; style `::backdrop`; `overscroll-behavior: contain` on `dialog:modal` and `dialog::backdrop`. No `role="dialog"`, `aria-modal`, manual focus trap, or Esc handler. Scope display rules with `dialog[open]`.
 - Non-modal panels/menus/toasts: use the `popover` attribute, not `<dialog>`.
+- **Clickable rows and cards** must be real controls: an `<a>` or `<button>` for the row's main action (a stretched link works), never a bare `div` with `onclick`. They must be reachable and activatable by keyboard.
+- Status messages ("Saved") go in a container with `role="status"` so they are announced.
 - Style native `<option>` elements for both modes. Use `accent-color` for native checkboxes/radios/sliders.
+
+## Security and dependencies
+
+- **Never interpolate untrusted strings** (names, emails, IDs from users or APIs) into `innerHTML` or template-literal HTML. Use `textContent`, DOM APIs, or escape every value. Escape values placed in attributes and inline handlers too, or use event listeners and `data-` attributes.
+- **Pin CDN scripts** to an exact version. The Tailwind Play CDN is for prototypes only; for production, use a build step.
+- **Confirm utility classes exist** in the pinned Tailwind version before using them. Fractional or newer utilities (for example `pl-4.5` or `shadow-xs`) silently do nothing on older versions. Prefer values you know are supported, or arbitrary values like `pl-[18px]`.
 
 ## Verification
 
-1. Count visible `backdrop-filter` elements: ≤ 2, total area < 20% of viewport.
-2. Scroll with fixed glass visible on a real iOS Safari device and a mid-tier Android: no jank (desktop FPS meter is a secondary signal only).
-3. Toggle Reduce Transparency, Reduce Motion, Increased Contrast, dark mode: surfaces become solid and legible.
-4. Check light and dark contrast over the busiest background.
-5. Keyboard-only pass: every glass control reachable with a visible focus ring.
-6. Narrow/wide viewport pass; safe-area insets respected.
-7. Confirm no animation touches `filter`, `backdrop-filter`, or `background-color` on glass.
+**Checks you can run from the code (do these):**
+
+1. Count elements with `backdrop-filter`, including capsules and buttons: ≤ 2 visible at once, total area < 20% of viewport.
+2. Search the CSS for `transition`/`animation` touching `filter`, `backdrop-filter`, `background-color`, or `box-shadow` on glass selectors. None allowed.
+3. Confirm `@supports` fallbacks exist and that the reduced-transparency, increased-contrast, and reduced-motion overrides are present.
+4. Confirm every surface token has a light and a dark value, and that no component hardcodes light-only colors or `class="dark"`.
+5. Search for `outline: none` / `focus:outline-none` without a replacement focus style.
+6. Check declared sizes of interactive controls against 44px.
+7. Check that sheets and modals use `<dialog>`/`popover`, rows are real links or buttons, small-viewport navigation exists, and no untrusted string reaches `innerHTML`.
+8. Narrow/wide viewport pass; safe-area insets respected.
+
+**Checks that need a real device or OS. Report these as Unverified, never as passed:**
+
+- Smooth scrolling with fixed glass on a real iOS Safari device and a mid-tier Android phone (desktop FPS meter is a secondary signal only).
+- Behavior with Reduce Transparency, Reduce Motion, Increased Contrast, and dark mode toggled at the OS level.
+- Contrast over the busiest real backdrop, in both appearances.
+- A keyboard-only and screen-reader pass.
 
 ## Anti-patterns
 
@@ -205,6 +247,10 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 - Animating blur, background, or shadow on glass.
 - Light-only tokens, or muted text below AA contrast on translucent surfaces.
 - Sub-44px hit targets, missing focus rings, missing safe-area insets.
+- Blur on every capsule inside an already-blurred bar; hover or press effects that animate `filter`, `background-color`, or `box-shadow`.
+- Hardcoded dark mode, light-only tokens, or hardcoded accent hex values in components.
+- `focus:outline-none` with no replacement; clickable `div` rows; hidden navigation with no small-screen replacement.
+- Untrusted text in `innerHTML`; unpinned CDN scripts; unverified Tailwind utilities.
 - Claiming native refraction fidelity from CSS filters.
 
 ## References

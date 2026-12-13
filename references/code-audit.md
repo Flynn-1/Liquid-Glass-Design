@@ -40,6 +40,12 @@ Standard system bars, sheets, and controls adopt the material on their own. Pref
 | Glass with no `prefers-reduced-transparency` or `prefers-contrast` override | Accessibility states missing. `web.md › Accessibility overrides (mandatory)` |
 | Hit targets under 44×44 px, or icon-only controls with no `aria-label` | Targets and names. `web.md › Controls, dialogs, and hit areas` |
 | Light-only hardcoded colors with no dark values | Broken in dark mode. `tokens.md › Tokens in assets/liquid-glass.css` |
+| `backdrop-filter` on every capsule inside an already-blurred bar, or a blurred modal backdrop | Double blur cost. Capsules inside a blurred bar carry no blur of their own; a modal dim is a flat translucent color. `web.md › Performance budget` |
+| `transition: background-color`, `filter: brightness()`, or any hover/press animation of `filter`, `background-color`, or `box-shadow` on glass | Jank by construction, including on hover. `web.md › Performance budget` |
+| `outline: none` / `focus:outline-none` with no replacement focus style in the same rule | Invisible keyboard focus. `web.md › Accessibility overrides (mandatory)` |
+| A clickable `div` row with `onclick`, or status text with no `role="status"` | Not keyboard-activatable, not announced. `web.md › Controls, dialogs, and hit areas` |
+| Untrusted strings interpolated into `innerHTML` or template-literal HTML; unpinned CDN scripts; Tailwind utilities that do not exist in the pinned version | Injection risk and silent no-ops. `web.md › Security and dependencies` |
+| A sidebar hidden below a breakpoint with no replacement navigation | Small screens left without navigation. `web.md › Typography and content` |
 
 ## What replaces it
 
