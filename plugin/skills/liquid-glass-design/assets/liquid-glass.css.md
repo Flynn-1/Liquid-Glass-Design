@@ -40,6 +40,19 @@ The skill's `liquid-glass.css`. Copy from the code block into the page you build
   --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   --scroll-edge: rgba(242, 243, 247, 0.96);
 
+  /* Glass effects (references/effects.md). Frost and tint are CSS-expressible;
+     scale, bevel, and aberration need a refraction component and stay 0 here. */
+  --glass-frost: 0.4;
+  --glass-tint: 0;
+  --glass-scale: 0px;
+  --glass-bevel: 10px;
+  --glass-aberration: 0px;
+  --glass-blur-capsule: 12px;
+  --glass-blur-bar: 16px;
+  --glass-blur-sheet: 20px;
+  --glass-saturate: 150%;
+  --glass-tint-fill: rgba(0, 103, 214, 0.12);
+
   /* Geometry: concentric squircle corners, inner = outer - padding (clamped at 0) */
   --radius-sm: 8px;
   --radius-md: 16px;
@@ -81,6 +94,7 @@ The skill's `liquid-glass.css`. Copy from the code block into the page you build
     --glass-highlight: rgba(255, 255, 255, 0.14);
     --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     --scroll-edge: rgba(11, 13, 18, 0.96);
+    --glass-tint-fill: rgba(10, 132, 255, 0.14);
   }
 }
 
@@ -103,6 +117,7 @@ The skill's `liquid-glass.css`. Copy from the code block into the page you build
   --glass-highlight: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   --scroll-edge: rgba(11, 13, 18, 0.96);
+  --glass-tint-fill: rgba(10, 132, 255, 0.14);
 }
 
 /* ---------- Base ---------- */
@@ -121,6 +136,8 @@ body {
 }
 
 /* ---------- Glass surfaces: opaque first, blur as enhancement ---------- */
+/* Bevel depth on the CSS track is the inset top highlight plus the hairline
+   border; --glass-bevel records the intended depth for a refraction track. */
 .glass {
   background: var(--glass-bg-solid);
   border: 1px solid var(--glass-border);
@@ -130,8 +147,23 @@ body {
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .glass {
     background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-bar)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-bar)) saturate(var(--glass-saturate));
+  }
+}
+
+/* Tinted glass: the single primary action or selected state only.
+   Tint mixes over the frosted fill; keep it light (see references/effects.md). */
+.glass-tinted {
+  background: var(--glass-tint-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-tinted {
+    -webkit-backdrop-filter: blur(var(--glass-blur-capsule)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-capsule)) saturate(var(--glass-saturate));
   }
 }
 
@@ -147,8 +179,8 @@ body {
 
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .glass-capsule {
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-capsule)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-capsule)) saturate(var(--glass-saturate));
   }
 }
 
@@ -187,7 +219,8 @@ body {
 /* ---------- Accessibility overrides (mandatory) ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .glass,
-  .glass-capsule {
+  .glass-capsule,
+  .glass-tinted {
     background: var(--glass-bg-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -196,7 +229,8 @@ body {
 
 @media (prefers-contrast: more) {
   .glass,
-  .glass-capsule {
+  .glass-capsule,
+  .glass-tinted {
     background: var(--glass-bg-solid);
     border-width: 2px;
   }
@@ -213,6 +247,7 @@ body {
 
 .glass:focus-visible,
 .glass-capsule:focus-visible,
+.glass-tinted:focus-visible,
 .glass-prominent:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;

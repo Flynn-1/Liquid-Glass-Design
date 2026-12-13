@@ -45,6 +45,7 @@ generated copy of the root in Markdown only, without the scripts.
 | `references/web-build.md` | Build track for new HTML and CSS screens | Yes |
 | `references/cross-platform.md` | Apple's vocabulary and conventions for Flutter, React Native, Tauri, and Electron | Yes |
 | `references/code-audit.md` | Code patterns to search for, with citations and replacements | Yes |
+| `references/effects.md` | Frost, tint, refraction scale, bevel depth, aberration: ranges, tracks, review | Yes |
 | `references/tokens.md` | Every value with its source class and check date. The generated table must match the stylesheet | Yes, then run the checks |
 | `assets/liquid-glass.css`, `assets/example.html` | Web tokens, components, and example screen | Yes, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |

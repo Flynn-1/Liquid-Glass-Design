@@ -1,7 +1,7 @@
 # Liquid Glass Design
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Skill Version](https://img.shields.io/badge/skill-v4.2.0-blue.svg)](SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v4.3.0-blue.svg)](SKILL.md)
 
 An AI agent skill for designing, building, reviewing, and auditing **Liquid Glass** interfaces — Apple's translucent glass material — on native Apple platforms, on the web, and in cross-platform frameworks.
 
@@ -22,6 +22,7 @@ The skill enforces layer separation, concentric geometry, restrained color, perf
 
 - Routes each request to the right reference: native Apple or web (or both).
 - Applies shared principles: glass only on the functional layer, never glass-on-glass, one tinted primary action, concentric corners (`inner = outer − padding`).
+- Treats glass as five separable effects — **frost, tint, refraction scale, bevel depth, aberration** — with ranges, defaults, and budgets for each (`references/effects.md`). Frost and tint work in plain CSS; scale, bevel, and aberration need a refraction component, and the skill says so instead of faking them.
 - On the web, enforces a hard performance budget: at most 2 visible `backdrop-filter` elements, under 20% of the viewport blurred, no blur on scrolling content, no animating blur/background/shadow.
 - On native, prefers standard system toolbars/tab bars/sheets over custom rebuilds, and removes custom backgrounds that fight the system material.
 - Runs a verification checklist (contrast, keyboard focus, 44px hit targets, safe areas, OS accessibility toggles) before calling work done.
@@ -56,6 +57,7 @@ Liquid-Glass-Design/
     ├── web-build.md          # Build track for new HTML and CSS screens
     ├── cross-platform.md     # Apple's names in Flutter, React Native, Tauri, Electron terms
     ├── code-audit.md         # Glass misuse patterns in code, with replacements
+    ├── effects.md            # Frost, tint, scale, bevel depth, aberration: ranges and tracks
     └── tokens.md             # Every value with its source class and check date
 ```
 
@@ -339,6 +341,10 @@ Review this screen: I put glass behind every card. What is wrong?
 
 ```text
 Audit this CSS for glass problems: backdrop-filter on every list row.
+```
+
+```text
+Review my LiquidGlass hero pill: frost 1, tint 0.6, scale 80, bevelDepth 40, aberration 16. Ship it?
 ```
 
 ### How it works

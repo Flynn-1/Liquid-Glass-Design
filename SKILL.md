@@ -1,7 +1,7 @@
 ---
 name: liquid-glass-design
-description: Designs, builds, reviews, and audits Liquid Glass interfaces — Apple's translucent glass material — on native Apple platforms (SwiftUI, UIKit, AppKit) and on the web (HTML, CSS, React, Tailwind with backdrop-filter), plus Flutter, React Native, Tauri, and Electron approximations. Use whenever the user mentions Liquid Glass, glassmorphism, frosted glass, blur, translucent bars, iOS 26 or macOS 26 style, glass navigation bars, floating toolbars, capsules, glass sheets or dialogs, or glassEffect, or wants an Apple-like translucent UI, even if they don't say "Liquid Glass". Enforces layer separation, performance budgets, opaque fallbacks, and accessibility. Do not use for data tables, long lists or content-layer styling with no glass, or for brands that are not Apple-like.
-version: 4.2.0
+description: Designs, builds, reviews, and audits Liquid Glass interfaces — Apple's translucent glass material — on native Apple platforms (SwiftUI, UIKit, AppKit) and on the web (HTML, CSS, React, Tailwind with backdrop-filter), plus Flutter, React Native, Tauri, and Electron approximations. Use whenever the user mentions Liquid Glass, glassmorphism, frosted glass, blur, translucent bars, iOS 26 or macOS 26 style, glass navigation bars, floating toolbars, capsules, glass sheets or dialogs, glassEffect, or glass effects such as frost, tint, refraction scale, bevel depth, or aberration, or wants an Apple-like translucent UI, even if they don't say "Liquid Glass". Enforces layer separation, performance budgets, opaque fallbacks, and accessibility. Do not use for data tables, long lists or content-layer styling with no glass, or for brands that are not Apple-like.
+version: 4.3.0
 ---
 
 # Liquid Glass Design
@@ -40,7 +40,8 @@ in the tables below, so open a file straight from the table that routes you to i
 | `references/web-build.md` | Build track for new HTML and CSS screens: steps, checks, and delivery |
 | `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
 | `references/code-audit.md` | What to search for in source code: glass misuse patterns in native and web code, each with its citation and replacement |
-| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: contrast floors, control sizes, the web budget, and the stylesheet tokens |
+| `references/effects.md` | The five glass effects — frost, tint, refraction scale, bevel depth, aberration — their ranges, the CSS vs refraction-component tracks, and how to review effect values |
+| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: contrast floors, control sizes, the web budget, effect ranges, and the stylesheet tokens |
 | `assets/liquid-glass.css`, `assets/example.html` | Web tokens and components for light and dark mode, and a self-contained example screen |
 
 <!-- repository-only -->
@@ -79,6 +80,7 @@ for web targets (or both). Unless the app is SwiftUI, UIKit, or AppKit, also loa
 | Flutter, React Native, Tauri, Electron | `cross-platform.md`, `liquid-glass.md` |
 | Source code or a repository to audit | `code-audit.md`, `liquid-glass.md` |
 | Sheets, dialogs, popovers, toasts | `liquid-glass.md`, `web.md` |
+| Frost, tint, scale, bevel depth, aberration, refraction components | `effects.md`, `tokens.md`, `web.md` |
 | Dark appearance | `tokens.md`, `web.md` |
 | App icon | `native-apple.md` |
 
@@ -92,6 +94,7 @@ for web targets (or both). Unless the app is SwiftUI, UIKit, or AppKit, also loa
 6. **Legibility beats effect.** If text can't meet contrast over a busy backdrop, raise opacity rather than shrinking or lightening text.
 7. **Accessibility is mandatory.** Respect Reduce Transparency, Increase Contrast, Reduce Motion, and dark mode. Surfaces must become solid and legible under each.
 8. **Be honest about fidelity.** Native platforms render true Liquid Glass. Web `backdrop-filter` is only a frosted approximation with no refraction, specular rim light, or adaptive tinting. Never claim native fidelity from CSS.
+9. **Effects are separable and budgeted.** Frost, tint, refraction scale, bevel depth, and aberration are five independent effects (`effects.md`). Frost and tint exist in CSS; scale, bevel, and aberration need a refraction component. Set each deliberately, keep values in range, and run the full stack on at most one signature surface per view.
 
 ## Review process
 
@@ -163,7 +166,8 @@ The tension between "feels at home on the platform" and "couldn't be mistaken fo
 Distilled from `web.md`, `native-apple.md`, and `code-audit.md`:
 
 - Glass is few and small. On the web: blur ≤ 12px on capsules, ≤ 16px on bars, ≤ 20px on a single open sheet; `saturate()` ≤ 150%; no permanent `will-change`.
-- Nothing animates `filter`, `backdrop-filter`, `background-color`, or `box-shadow` on glass. Press feedback is a brief `transform` or `opacity` change, and it disappears under Reduce Motion.
+- Effect values stay in range (`effects.md › Effect ranges and defaults`): frost within the per-surface blur caps, tint ≤ ~0.25 and on the primary action only, aberration a fringe (≤ ~6 px), bevel ≤ ~20 px on bars. A refraction pass counts against the same budget as a blur pass.
+- Nothing animates `filter`, `backdrop-filter`, `background-color`, or `box-shadow` on glass, and no effect value (`frost`, `tint`, `scale`, `bevelDepth`, `aberration`) animates on a live surface. Press feedback is a brief `transform` or `opacity` change, and it disappears under Reduce Motion.
 - Sheets and popovers: one at a time, an obvious way out, swipe or Esc to dismiss where the platform expects it. Modals use native `<dialog>` on the web, not hand-rolled focus traps.
 - Sibling glass elements group in one container (`GlassEffectContainer` on SwiftUI) so they blend and morph together; glass never nests inside glass.
 
@@ -233,6 +237,7 @@ Citation format:
 - **Code audit.** When given source code or a repository, follow `references/code-audit.md`: search, read each match, and cite `path:line` beside the guide. It covers native and web glass misuse; the lenses above still apply to the rest. For a checklist-style audit, report each verification item as Pass, Fail, or Unverified, with the file and line for every Fail, and fix Fails before adding any new glass.
 - **App icon.** `native-apple.md`. Layered composition, clear edges, centered content, filled overlapping shapes, no text unless essential, no UI replicas, dark and tinted variants built from the light icon.
 - **Component check.** Any single glass component: a floating toolbar, a grouped capsule, a segmented control, a search pill, a sheet. Load its guide section and review against its checklist.
+- **Effects check.** When a design or component exposes effect values (`frost`, `tint`, `scale`, `bevelDepth`, `aberration`), follow `effects.md › Reviewing effects`: name the track, check each value against its range, count signature surfaces, and verify fallbacks and motion gating.
 
 ## Design improvement mode
 

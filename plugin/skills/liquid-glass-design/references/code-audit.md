@@ -48,6 +48,9 @@ Standard system bars, sheets, and controls adopt the material on their own. Pref
 | A clickable `div` row with `onclick`, or status text with no `role="status"` | Not keyboard-activatable, not announced. `web.md › Controls, dialogs, and hit areas` |
 | Untrusted strings interpolated into `innerHTML` or template-literal HTML; unpinned CDN scripts; Tailwind utilities that do not exist in the pinned version | Injection risk and silent no-ops. `web.md › Security and dependencies` |
 | A sidebar hidden below a breakpoint with no replacement navigation | Small screens left without navigation. `web.md › Typography and content` |
+| Effect props (`scale`, `bevelDepth`, `aberration`) on a plain `backdrop-filter` surface, or values outside the ranges in `tokens.md › Glass effects` | The surface cannot do what its props claim, or the effect is over budget. `effects.md › Reviewing effects` |
+| Animating effect values (`frost`, `tint`, `scale`, `bevelDepth`, `aberration`), or hover/drag scale with no reduced-motion gate | Jank by construction, and motion that ignores the user's setting. `effects.md › Budgets and accessibility` |
+| A refraction component over a scrolling container, list, or video | The backdrop snapshot smears and the pass compounds every frame. `effects.md › Two tracks: CSS approximation and refraction component` |
 
 ## What replaces it
 

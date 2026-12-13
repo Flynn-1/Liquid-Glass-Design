@@ -20,6 +20,7 @@ The references use Apple's names. Speak the user's framework.
 | Toolbar, navigation bar | AppBar, header | Toolbar | Actions on the current view |
 | Sheet, popover | Bottom sheet, modal, dialog | Dialog, panel | A temporary, focused task |
 | Liquid Glass | BackdropFilter blur | backdrop-filter, system vibrancy | Translucent functional layer over content |
+| Frost, tint, refraction scale, bevel depth, aberration | Blur sigma, color mix, shader displacement | backdrop-filter (frost, tint); SVG filter or shader (scale, bevel, aberration) | The five separable glass effects; see `effects.md` |
 | VoiceOver | TalkBack, Semantics, accessibilityLabel | ARIA, screen reader | Screen reader support |
 | Safe area | SafeArea, insets | Title bar and window chrome | Content never hides under system UI |
 | Size classes (compact, regular) | Width and height breakpoints: `LayoutBuilder`, `MediaQuery.sizeOf`, `useWindowDimensions` | CSS media and container queries | Layout keyed to the space available, not to the device |

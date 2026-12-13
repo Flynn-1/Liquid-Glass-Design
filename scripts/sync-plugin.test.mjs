@@ -42,6 +42,7 @@ test('plugin skill copy mirrors the root skill files', async () => {
     'references/web-build.md',
     'references/cross-platform.md',
     'references/code-audit.md',
+    'references/effects.md',
     'references/tokens.md',
     'assets/liquid-glass.css.md',
     'assets/example.html.md',

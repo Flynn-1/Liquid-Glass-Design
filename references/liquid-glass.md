@@ -71,6 +71,7 @@ Derived from the rules above. Cite the linked page when you flag an issue.
 6. **Scroll edge effect.** Content fades and blurs where it meets a bar instead of colliding with it, and no solid or semi-opaque background color is painted beneath the bar in place of the material (Layout › Visual hierarchy).
 7. **Squircle corners.** Large radii use continuous curvature (`.continuous` natively, `corner-shape: squircle` on the web), concentric with their containers. Plain circular arcs on large radii are a defect.
 8. **Targets.** Glass never shrinks hit regions below the platform minimum: 44 by 44 pt default and 28 by 28 pt minimum on mobile, 28 by 28 pt default and 20 by 20 pt minimum on desktop (Accessibility).
+9. **Effects in range.** Frost within the per-surface blur caps, tint light and on the primary action only, aberration a fringe rather than a rainbow, bevel depth that reads as an edge rather than a solid lens. Effect values copied from a demo onto a production surface without re-checking the budget are a finding (`effects.md › Reviewing effects`).
 
 ## Cross-platform translation
 
@@ -95,6 +96,7 @@ Properties to replicate:
 - **Scroll edge effect.** An extra blur and fade band where scrolling content meets a bar.
 - **Dimming layer.** About 35% black behind clear glass over bright media, when the content needs it.
 - **Squircle corners.** Continuous curvature on large radii: `.continuous` in SwiftUI/UIKit/AppKit, `corner-shape: squircle` on the web where supported (progressive enhancement; circular `border-radius` remains the fallback).
+- **Glass effects.** Frost, tint, refraction scale, bevel depth, and aberration are separable effects with their own ranges and tracks; see `references/effects.md`. On the web, frost and tint are CSS-expressible; scale, bevel, and aberration need a refraction component and count against the same budget as blur.
 
 ### SwiftUI, UIKit, and AppKit
 

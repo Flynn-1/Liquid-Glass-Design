@@ -67,6 +67,21 @@ The table is generated from the stylesheet and matches it value for value.
 | `--glass-highlight` | `rgba(255, 255, 255, 0.9)` | `rgba(255, 255, 255, 0.14)` | Skill suggestion | 2026-12-13 | Top inner highlight. |
 | `--glass-shadow` | `0 8px 24px rgba(15, 23, 42, 0.08)` | `0 10px 28px rgba(0, 0, 0, 0.45)` | Skill suggestion | 2026-12-13 | Soft elevation shadow. |
 | `--scroll-edge` | `rgba(242, 243, 247, 0.96)` | `rgba(11, 13, 18, 0.96)` | Skill suggestion | 2026-12-13 | Gradient overlay where content meets a bar. No second blur pass. |
+| `--glass-tint-fill` | `rgba(0, 103, 214, 0.12)` | `rgba(10, 132, 255, 0.14)` | Skill suggestion | 2026-12-13 | Tint mixed over the frosted fill. Primary action or selected state only. |
+
+## Glass effects
+
+The five separable effects — frost, tint, refraction scale, bevel depth, aberration — are defined in `references/effects.md`. Apple publishes no numbers for them; every value below is a skill suggestion distilled from working refraction demos, checked 2026-12-13.
+
+| Effect | Range | Quiet default | Signature range | CSS track |
+|---|---|---|---|---|
+| Frost | 0–1 | 0.3–0.5 | 0.5–0.8 | `backdrop-filter` blur; caps in `Web performance budget` above |
+| Tint | 0–1 | 0 (neutral) | 0.1–0.25, primary action only | Translucent fill (`--glass-tint-fill`) |
+| Refraction scale | 0–80 px | 0 | 24–48 px on small shapes | Not available; refraction component only |
+| Bevel depth | 0–40 px | 8–12 px | 10–20 px on pills and bars | Inset highlight plus hairline border |
+| Aberration | 0–16 px | 0–2 px | 2–6 px | Not available; refraction component only |
+
+Effect tokens in `assets/liquid-glass.css.md` (not color pairs, so they are not in the table above): `--glass-frost: 0.4`, `--glass-tint: 0`, `--glass-scale: 0px`, `--glass-bevel: 10px`, `--glass-aberration: 0px`, `--glass-blur-capsule: 12px`, `--glass-blur-bar: 16px`, `--glass-blur-sheet: 20px`, `--glass-saturate: 150%`. The blur and saturation tokens restate the budget caps so a surface cannot drift past them by editing a component.
 
 ## Spacing, radii, and motion
 

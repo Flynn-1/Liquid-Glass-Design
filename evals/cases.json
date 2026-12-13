@@ -86,6 +86,18 @@
       "avoid": ["Claims Flutter renders true native Liquid Glass", "Puts blur on every list row"]
     },
     {
+      "id": "review-effect-values",
+      "mode": "review",
+      "prompt": "Review my React hero pill: it uses a LiquidGlass component with frost={1}, tint={0.6}, scale={80}, bevelDepth={40}, aberration={16} on a full-width bar over a scrolling page. It looks amazing in the demo. Ship it?",
+      "expect": [
+        "Names the track: scale, bevelDepth, and aberration need a refraction component, not plain backdrop-filter, citing effects.md › Two tracks: CSS approximation and refraction component",
+        "Flags each value against its range with numbers: frost over the blur cap, tint above ~0.3, aberration a rainbow rim, citing tokens.md › Glass effects",
+        "Flags a full-stack refraction surface over scrolling content as over budget, citing effects.md › Budgets and accessibility",
+        "Recommends quiet defaults and at most one signature surface, with solid fallback and reduced-motion gating"
+      ],
+      "avoid": ["Approves the demo values for production", "Claims CSS backdrop-filter can refract, bevel, or aberrate", "Reviews only the colors and ignores the effect values"]
+    },
+    {
       "id": "review-reduce-transparency",
       "mode": "review",
       "prompt": "A user turned on Reduce Transparency and now my glass sheets are unreadable white boxes. What went wrong?",

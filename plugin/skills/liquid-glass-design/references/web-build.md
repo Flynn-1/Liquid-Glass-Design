@@ -20,6 +20,7 @@ Use this file when the user asks you to create a screen, page, or app UI for the
 5. **Use system patterns before custom ones.** Native `<button>`, `<dialog>` with `showModal()`, and the `popover` attribute for non-modal panels. One or two prominent actions per view. A segmented control for a choice between two to five equal options.
 6. **Adapt by layout, not by device.** Switch between narrow and wide layouts by the width of the viewport or container. Respect safe areas, and let text scale with `rem`.
 7. **Keep motion short.** Press feedback animates `transform` and `opacity` only, briefly. Everything must still work with reduced motion turned on.
+8. **Set effects deliberately.** Frost and tint are CSS-expressible; refraction scale, bevel depth, and aberration need a refraction component. Pick values from `tokens.md › Glass effects`, run the full stack on at most one signature surface, and never animate effect values. See `effects.md`.
 8. **Check before you deliver.** Run the checks in "Verify" below.
 9. **Deliver.** See "Delivery" below.
 
@@ -65,6 +66,7 @@ Check your output against this list before delivery:
 - Sub-44px hit targets, missing focus rings, missing safe-area insets.
 - Light-only tokens with no dark values.
 - Claiming native refraction fidelity from CSS filters.
+- Effect props (`scale`, `bevelDepth`, `aberration`) on a surface that is only `backdrop-filter`, or demo effect values copied onto a scrolling production surface.
 
 ## Limits
 

@@ -69,6 +69,7 @@ Do not reinvent the interface. Follow this order:
 - No permanent `will-change` on glass elements.
 - `saturate()` ≤ 150%. Surface alpha ≥ 0.85, so blur is an enhancement and not a legibility requirement.
 - A backdrop dim behind a modal should be a flat translucent color. Don't blur it.
+- **Effects budget.** Frost, tint, refraction scale, bevel depth, and aberration are separable effects (`effects.md`). In CSS only frost (blur) and tint (fill) exist; scale, bevel, and aberration require a refraction component, and that pass counts against this budget exactly like a blur. Keep values in the ranges in `tokens.md › Glass effects`, run the full stack on at most one signature surface, and never animate effect values on a live surface.
 
 ## Layer separation
 
@@ -108,6 +109,13 @@ Base surface is opaque first; blur is an enhancement only where supported:
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .glass-capsule:active { transform: scale(0.97); }
+
+/* Tinted glass: primary action or selected state only (effects.md) */
+.glass-tinted {
+  background: var(--glass-tint-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
 
 /* Prominent action: opaque fill, no backdrop blur needed */
 .glass-prominent {
@@ -265,6 +273,7 @@ Concentric squircle corners: innerRadius = outerRadius − padding, clamped at 0
 - `focus:outline-none` with no replacement; clickable `div` rows; hidden navigation with no small-screen replacement.
 - Untrusted text in `innerHTML`; unpinned CDN scripts; unverified Tailwind utilities.
 - Claiming native refraction fidelity from CSS filters.
+- Effect values (`scale`, `bevelDepth`, `aberration`) claimed on a plain `backdrop-filter` surface that cannot produce them; frost at maximum on a large surface; aberration cranked into a rainbow rim. See `effects.md › Anti-patterns`.
 
 ## References
 
