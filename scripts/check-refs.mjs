@@ -53,6 +53,8 @@ const sources = [
 
 const problems = [];
 const skipped = optional.filter((_, i) => !present[i]).map((p) => `${path.relative(root, p)} (absent in this folder)`);
+// Installs without scripts/ (plugin and manual copies) skip script paths instead of failing.
+const hasScripts = await exists(path.join(root, 'scripts'));
 let pathCount = 0;
 let citationCount = 0;
 
@@ -80,6 +82,10 @@ for (const src of sources) {
     if (/[<*…]/.test(p)) continue;
     pathCount += 1;
     if (await exists(path.join(root, p))) continue;
+    if (p.startsWith('scripts/') && !hasScripts) {
+      skipped.push(`${rel}: ${p} (scripts/ not included in this install)`);
+      continue;
+    }
     problems.push(`${rel}: missing path ${p}`);
   }
 
