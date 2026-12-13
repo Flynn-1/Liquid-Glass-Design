@@ -40,52 +40,234 @@ Liquid-Glass-Design/
 
 ## Installation
 
+This is an [Agent Skills](https://agentskills.io) skill: a folder containing `SKILL.md` plus reference docs. There is no build step or package to install — you copy the folder into the skills directory your IDE/agent reads, and the agent loads it on demand.
+
+**Pick your IDE/agent below** — each one has a ready-to-paste command. Paths are shown for macOS/Linux; on Windows replace `~/` with `%USERPROFILE%\` (for example `~/.claude/skills` → `C:\Users\<you>\.claude\skills`).
+
 ### Prerequisites
 
-- An AI coding agent that supports skills (for example VS Code with Copilot, Claude Code, or another `SKILL.md`-compatible agent).
-- `git` (to clone this repository).
+- `git` (to clone this repository), **or** GitHub CLI `gh` v2.90.0+ for the one-command install.
+- Your IDE/agent from the list below.
 
-No build step, dependencies, or package install are required — a skill is just Markdown instructions your agent loads on demand.
+### Option A: One-command install with GitHub CLI (easiest, all IDEs)
 
-### Option 1: Clone and install for your user account (recommended)
+[`gh skill install`](https://cli.github.com/manual/gh_skill_install) (public preview, `gh` 2.90.0+) installs this skill into the correct folder for 50+ agents — Copilot, Claude Code, Cursor, Codex, Antigravity, Cline, Roo Code, Kilo Code, Devin, OpenCode, Gemini CLI, and more. Preview first, then install:
 
 ```bash
-# Clone the skill
+# Preview the skill contents (nothing is installed yet)
+gh skill preview Flynn-1/Liquid-Glass-Design liquid-glass-design
+
+# Install for your agent — user scope = available in every project
+gh skill install Flynn-1/Liquid-Glass-Design liquid-glass-design --agent <agent> --scope user
+
+# …or project scope = only inside the current repository (the default)
+gh skill install Flynn-1/Liquid-Glass-Design liquid-glass-design --agent <agent>
+```
+
+Replace `<agent>` with your tool:
+
+| Agent / IDE | `--agent` value |
+|---|---|
+| VS Code + GitHub Copilot, Copilot CLI, Copilot app | `github-copilot` |
+| Claude Code (terminal, desktop, VS Code/JetBrains extensions) | `claude-code` |
+| Cursor | `cursor` |
+| OpenAI Codex (CLI, IDE extension, ChatGPT desktop app) | `codex` |
+| Google Antigravity (App, IDE, CLI) | `antigravity` |
+| Cline (VS Code extension) | `cline` |
+| Roo Code (VS Code extension) | `roo` |
+| Kilo Code (VS Code / JetBrains / CLI) | `kilo` |
+| Devin Desktop / Devin CLI (formerly Windsurf) | `devin` |
+| OpenCode (terminal / IDE) | `opencode` |
+| Gemini CLI | `gemini-cli` |
+| JetBrains IDEs via Junie / AI Assistant | `junie` |
+| Continue, Augment, Zencoder, Warp, Goose, Amp, and others | see `gh skill install --help` for the full list |
+
+Update later with `gh skill update liquid-glass-design`.
+
+### Option B: Manual install — pick your IDE
+
+Clone once, then copy the folder into your agent's skills directory:
+
+```bash
 git clone https://github.com/Flynn-1/Liquid-Glass-Design.git
 cd Liquid-Glass-Design
+```
 
-# Install it where your agent looks for user skills.
-# Pick the path for your agent (create the folder if needed):
+#### VS Code + GitHub Copilot (also Copilot CLI & Copilot app)
 
-# VS Code / Copilot (user level)
+```bash
+# User level — every project
 mkdir -p ~/.copilot/skills
 cp -R . ~/.copilot/skills/liquid-glass-design
 
-# Claude Code (user level) — use this instead if you use Claude Code
-# mkdir -p ~/.claude/skills
-# cp -R . ~/.claude/skills/liquid-glass-design
+# Project level — only this repository (run inside your project instead)
+mkdir -p .github/skills
+cp -R /path/to/Liquid-Glass-Design .github/skills/liquid-glass-design
 ```
 
-> **Note:** If you copy with `cp -R . <dest>`, make sure the destination ends up containing `SKILL.md` directly (i.e. `~/.copilot/skills/liquid-glass-design/SKILL.md`). If your copy creates a nested folder, move the contents up one level.
+Then open **Chat: Open Customizations** → **Skills**, or type `/` in Copilot Chat and select `liquid-glass-design`. You can also install from the Customization Marketplace: open the Agent Customizations editor → **Browse** → **GitHub Feed** → search `liquid-glass-design` → **Install**.
 
-### Option 2: Install per-project
-
-Copy (or clone) the skill into your project's skills folder so it only applies to that project:
+#### Claude Code
 
 ```bash
-# Inside your project repository
-mkdir -p .github/skills
-git clone https://github.com/Flynn-1/Liquid-Glass-Design.git .github/skills/liquid-glass-design
+# User level — every project
+mkdir -p ~/.claude/skills
+cp -R . ~/.claude/skills/liquid-glass-design
+
+# Project level — only this repository
+mkdir -p .claude/skills
+cp -R /path/to/Liquid-Glass-Design .claude/skills/liquid-glass-design
 ```
 
-For Claude Code projects, use `.claude/skills/liquid-glass-design/` instead of `.github/skills/`.
+Invoke it by typing `/liquid-glass-design` in Claude Code, or just describe a glass UI task and Claude loads it automatically.
 
-### Option 3: Symlink (best if you want updates)
+#### Google Antigravity (App, IDE & CLI)
+
+```bash
+# Global — every workspace
+mkdir -p ~/.gemini/config/skills
+cp -R . ~/.gemini/config/skills/liquid-glass-design
+
+# Workspace — only this project (Antigravity also reads the legacy .agent/skills)
+mkdir -p .agents/skills
+cp -R /path/to/Liquid-Glass-Design .agents/skills/liquid-glass-design
+```
+
+Invoke it with `/liquid-glass-design` in Antigravity, or upload it under **Customizations → Skills** for remote/cloud conversations.
+
+#### OpenAI Codex (CLI, IDE extension & ChatGPT desktop app)
+
+```bash
+# User level — every repository
+mkdir -p ~/.agents/skills
+cp -R . ~/.agents/skills/liquid-glass-design
+
+# Repo level — only this repository
+mkdir -p .agents/skills
+cp -R /path/to/Liquid-Glass-Design .agents/skills/liquid-glass-design
+```
+
+Invoke it with `$liquid-glass-design` or `/skills` in Codex. Codex also discovers `.github/skills/` and `.claude/skills/` in VS Code via its experimental integration.
+
+#### Cursor
+
+```bash
+# User level — every project (read by both the Agents Window and Terminal UI)
+mkdir -p ~/.agents/skills
+cp -R . ~/.agents/skills/liquid-glass-design
+
+# Project level — only this repository
+mkdir -p .agents/skills
+cp -R /path/to/Liquid-Glass-Design .agents/skills/liquid-glass-design
+# Cursor also reads .cursor/skills/ — either folder works
+```
+
+Type `/` in Cursor Agent chat and search for `liquid-glass-design`.
+
+#### Cline (VS Code extension)
+
+```bash
+# Global — every project
+mkdir -p ~/.cline/skills
+cp -R . ~/.cline/skills/liquid-glass-design
+
+# Workspace — only this project
+mkdir -p .cline/skills
+cp -R /path/to/Liquid-Glass-Design .cline/skills/liquid-glass-design
+```
+
+Open the Skills menu (scale icon at the bottom of the Cline panel → **Skills** tab), or type `/liquid-glass-design` in chat.
+
+#### Roo Code (VS Code extension)
+
+```bash
+# Global — every project
+mkdir -p ~/.roo/skills
+cp -R . ~/.roo/skills/liquid-glass-design
+
+# Project — only this workspace
+mkdir -p .roo/skills
+cp -R /path/to/Liquid-Glass-Design .roo/skills/liquid-glass-design
+```
+
+Roo also reads the shared `~/.agents/skills/` and `.agents/skills/` folders, so the Codex/Antigravity install above works for Roo too.
+
+#### Kilo Code (VS Code, JetBrains & CLI)
+
+```bash
+# Global — every project
+mkdir -p ~/.kilo/skills
+cp -R . ~/.kilo/skills/liquid-glass-design
+
+# Project — only this workspace
+mkdir -p .kilo/skills
+cp -R /path/to/Liquid-Glass-Design .kilo/skills/liquid-glass-design
+```
+
+Kilo also loads `~/.agents/skills/` by default. Run `/reload` in the CLI, or start a new session, to pick up the skill.
+
+#### Devin Desktop / Devin CLI (formerly Windsurf)
+
+```bash
+# Global — every workspace
+mkdir -p ~/.config/devin/skills
+cp -R . ~/.config/devin/skills/liquid-glass-design
+
+# Workspace — only this project (legacy .windsurf/skills/ is also read)
+mkdir -p .devin/skills
+cp -R /path/to/Liquid-Glass-Design .devin/skills/liquid-glass-design
+```
+
+Check the **Customize → Skills** tab in Devin Desktop, or invoke it with `/liquid-glass-design`.
+
+#### OpenCode (terminal & IDE)
+
+```bash
+# Global — every project
+mkdir -p ~/.config/opencode/skills
+cp -R . ~/.config/opencode/skills/liquid-glass-design
+
+# Project — only this repository
+mkdir -p .opencode/skills
+cp -R /path/to/Liquid-Glass-Design .opencode/skills/liquid-glass-design
+```
+
+OpenCode also reads `~/.claude/skills/`, `~/.agents/skills/`, `.claude/skills/`, and `.agents/skills/`, so a Claude Code or Codex install works here too. Mention `@liquid-glass-design` in a prompt to load it explicitly.
+
+#### JetBrains IDEs (IntelliJ IDEA, WebStorm, PyCharm, …)
+
+JetBrains AI Assistant (Claude Agent / Codex) and Junie read skills from local directories and external registries:
+
+1. Clone this repo somewhere stable, e.g. `~/skills/Liquid-Glass-Design`.
+2. Go to **Settings | Tools | AI Assistant | Skills** → **Manage Skill Directories** → add `~/skills/Liquid-Glass-Design` as a **Global** directory (all projects) or **Project** directory (this project only).
+3. Or add this repository as an **External Registry** (**Manage External Registries** → URL `https://github.com/Flynn-1/Liquid-Glass-Design`), then install `liquid-glass-design` from the Skills page at IDE, Project, Codex, or Claude Agent level.
+4. Invoke it in AI Chat with `$liquid-glass-design`, or click **Try in chat** on the Skills page.
+
+Installing into `~/.claude/skills/` or `~/.agents/skills/` (above) also works — JetBrains detects existing Claude Code/Codex skills and offers to import them.
+
+#### Any other Agent Skills-compatible tool
+
+If your agent follows the [Agent Skills open standard](https://agentskills.io), copy this folder into whatever skills directory it documents — the layout is always `<skills-dir>/liquid-glass-design/SKILL.md` with `references/` beside it. The shared cross-agent folders `~/.agents/skills/` (user) and `.agents/skills/` (project) are read by most tools (Codex, Antigravity, Cursor, Roo, Kilo, OpenCode, Copilot CLI, Devin), so installing there once usually covers everything:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R . ~/.agents/skills/liquid-glass-design
+```
+
+> **Note:** After copying, make sure the destination contains `SKILL.md` directly (i.e. `<skills-dir>/liquid-glass-design/SKILL.md`). If your copy created a nested folder (for example `liquid-glass-design/Liquid-Glass-Design/SKILL.md`), move the contents up one level. The folder name must match the skill `name` in `SKILL.md` (`liquid-glass-design`), or some agents will silently skip it.
+
+### Option C: Symlink (best if you want updates)
+
+Clone once to a stable location and symlink it into each agent's skills folder, so `git pull` updates every IDE at once:
 
 ```bash
 git clone https://github.com/Flynn-1/Liquid-Glass-Design.git ~/skills/Liquid-Glass-Design
-mkdir -p ~/.copilot/skills
+
+# Example: VS Code / Copilot + Claude Code + shared .agents folder
+mkdir -p ~/.copilot/skills ~/.claude/skills ~/.agents/skills
 ln -s ~/skills/Liquid-Glass-Design ~/.copilot/skills/liquid-glass-design
+ln -s ~/skills/Liquid-Glass-Design ~/.claude/skills/liquid-glass-design
+ln -s ~/skills/Liquid-Glass-Design ~/.agents/skills/liquid-glass-design
 ```
 
 Then update anytime with:
@@ -96,16 +278,17 @@ cd ~/skills/Liquid-Glass-Design && git pull
 
 ### Verify the installation
 
-1. Restart your agent / reload the VS Code window so it picks up new skills.
-2. Confirm the folder exists:
+1. Restart your agent / reload your IDE window so it picks up new skills (Claude Code, Codex, and Kilo detect changes automatically; Copilot CLI uses `/skills reload`).
+2. Confirm the folder exists, for example:
 
    ```bash
-   ls ~/.copilot/skills/liquid-glass-design/SKILL.md
-   # or, for a project install:
-   ls .github/skills/liquid-glass-design/SKILL.md
+   ls ~/.copilot/skills/liquid-glass-design/SKILL.md   # VS Code / Copilot
+   ls ~/.claude/skills/liquid-glass-design/SKILL.md    # Claude Code
+   ls ~/.agents/skills/liquid-glass-design/SKILL.md    # Codex / Antigravity / Cursor / Roo / Kilo / OpenCode
+   ls ~/.gemini/config/skills/liquid-glass-design/SKILL.md  # Antigravity global
    ```
 
-3. Ask your agent something like *"Build a floating glass toolbar"* — it should apply the Liquid Glass rules (functional layer only, opaque fallback, accessibility overrides) instead of blurring every card.
+3. Invoke the skill directly (type `/liquid-glass-design` in Claude Code, Antigravity, Cursor, Cline, or Devin; `$liquid-glass-design` in Codex or JetBrains; `/` in VS Code Copilot Chat) **or** just ask your agent something like *"Build a floating glass toolbar"* — it should apply the Liquid Glass rules (functional layer only, opaque fallback, accessibility overrides) instead of blurring every card.
 
 ## Usage
 
