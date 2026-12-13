@@ -25,6 +25,7 @@ Each bold sentence condenses one of Apple's guidelines. Follow the linked page f
 - **Don't use Liquid Glass in the content layer.** Putting it there creates unnecessary complexity and a confusing hierarchy. The one exception is a control in the content layer with a transient interactive element, such as a slider or toggle, which takes on a glass appearance only while a person is manipulating it. (Materials › Liquid Glass)
 - **Use Liquid Glass effects sparingly.** Standard system components pick up the material automatically. If you apply it to a custom control, limit it to the most important functional elements; glass on many custom controls distracts from the content it is meant to frame. (Materials › Liquid Glass)
 - **Differentiate controls from content.** Let the material set controls apart: use a scroll edge effect instead of a solid or semi-opaque background color beneath them, and extend full-screen background content beneath sidebars, toolbars, and tab bars. (Layout › Visual hierarchy)
+- **Use continuous (squircle) corners.** Apple's system shapes use continuous curvature — a superellipse-like curve that stays fuller near the corner — not plain circular arcs. Match it: `.continuous` corner style natively, `corner-shape: squircle` on the web where supported. Circular arcs on large radii read as generic and fight the device and window shape. (Layout › Visual hierarchy)
 - **Extend visually rich content beneath the sidebar** so the material has something to reflect. (Sidebars)
 - **Reduce the use of toolbar backgrounds and tinted controls.** (Toolbars)
 
@@ -68,7 +69,8 @@ Derived from the rules above. Cite the linked page when you flag an issue.
 4. **Color budget.** One, at most two, tinted primary actions per view (Buttons), never a row of them. Labels stay monochrome over colorful content. Brand color stays off controls other than primary actions and status indicators (Branding › Best practices). Check legibility at the resting scroll position.
 5. **Accessibility states.** Reduce Transparency gets an opaque fallback, Increase Contrast gets stronger fills and borders, Reduce Motion drops morphing and refraction animation.
 6. **Scroll edge effect.** Content fades and blurs where it meets a bar instead of colliding with it, and no solid or semi-opaque background color is painted beneath the bar in place of the material (Layout › Visual hierarchy).
-7. **Targets.** Glass never shrinks hit regions below the platform minimum: 44 by 44 pt default and 28 by 28 pt minimum on mobile, 28 by 28 pt default and 20 by 20 pt minimum on desktop (Accessibility).
+7. **Squircle corners.** Large radii use continuous curvature (`.continuous` natively, `corner-shape: squircle` on the web), concentric with their containers. Plain circular arcs on large radii are a defect.
+8. **Targets.** Glass never shrinks hit regions below the platform minimum: 44 by 44 pt default and 28 by 28 pt minimum on mobile, 28 by 28 pt default and 20 by 20 pt minimum on desktop (Accessibility).
 
 ## Cross-platform translation
 
@@ -92,6 +94,7 @@ Properties to replicate:
 - **Adaptive appearance.** Sample the luminance beneath the surface and switch label colors between dark and light.
 - **Scroll edge effect.** An extra blur and fade band where scrolling content meets a bar.
 - **Dimming layer.** About 35% black behind clear glass over bright media, when the content needs it.
+- **Squircle corners.** Continuous curvature on large radii: `.continuous` in SwiftUI/UIKit/AppKit, `corner-shape: squircle` on the web where supported (progressive enhancement; circular `border-radius` remains the fallback).
 
 ### SwiftUI, UIKit, and AppKit
 

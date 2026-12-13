@@ -30,7 +30,7 @@ Before adding custom glass, **remove custom backgrounds and bar styling** (custo
 - Define a layout and navigation structure that puts the most important content in focus.
 - Use simple, bold layers for the app icon so it holds up with dimensionality across devices and appearances.
 - Be judicious with color in controls and navigation so they stay legible and let content show through.
-- Make interface elements fit software and hardware design (concentric corners that follow device and window shape).
+- Make interface elements fit software and hardware design (concentric corners that follow device and window shape). Use continuous (squircle) curvature for large radii — `.continuous` corner style — not circular arcs.
 - Use standard iconography and predictable action placement across platforms.
 - Glass lives on the functional layer (navigation, toolbars, controls, sheets). Content stays clean.
 
@@ -47,7 +47,7 @@ Text("Now Playing")
 // Explicit variant and shape
 Label("Share", systemImage: "square.and.arrow.up")
     .padding()
-    .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
+    .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16, style: .continuous))
 
 // Tinted, for the single primary action only
 Button("Continue") { }
@@ -82,6 +82,7 @@ Rules:
 - Use tint to convey meaning (primary action), not decoration.
 - Use `glassEffectID` with a shared namespace for morphing transitions between states.
 - Prefer system toolbars, tab bars, sheets, and menus. They adopt the material with no code.
+- Use `.continuous` corner style for large radii (squircle curvature). Reserve circular corners for small radii and true circles (avatars, dots).
 
 UIKit and AppKit equivalents: `UIGlassEffect` and `UIGlassContainerEffect` in a `UIVisualEffectView`, the `glass()` and `prominentGlass()` configurations of `UIButton`, and `NSGlassEffectView` with `NSGlassEffectContainerView` on macOS. See `references/liquid-glass.md › Cross-platform translation` for the full mapping.
 

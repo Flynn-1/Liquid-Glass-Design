@@ -40,7 +40,7 @@ The skill's `liquid-glass.css`. Copy from the code block into the page you build
   --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   --scroll-edge: rgba(242, 243, 247, 0.96);
 
-  /* Geometry: concentric corners, inner = outer - padding (clamped at 0) */
+  /* Geometry: concentric squircle corners, inner = outer - padding (clamped at 0) */
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 28px;
@@ -138,6 +138,7 @@ body {
 /* Small capsule: the preferred glass surface. Keep blur small (<= 12px). */
 .glass-capsule {
   border-radius: var(--radius-pill);
+  /* Pills are true circles: no squircle needed. */
   transition: transform var(--dur-press) var(--ease-press);
 }
 .glass-capsule:active {
@@ -157,6 +158,17 @@ body {
   color: #ffffff;
   border: 1px solid transparent;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 113, 227, 0.32);
+}
+
+/* Large-radius surfaces: continuous (squircle) curvature where supported.
+   Circular border-radius remains the fallback everywhere else. */
+.squircle {
+  border-radius: var(--radius-lg);
+}
+@supports (corner-shape: squircle) {
+  .squircle {
+    corner-shape: squircle;
+  }
 }
 
 /* ---------- Scroll edge: one cheap technique, never a second blur ---------- */

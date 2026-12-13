@@ -31,6 +31,7 @@ Checked on 2026-12-13 against Apple's Materials, Color, Layout, and Accessibilit
 | Glass belongs on the functional layer (controls and navigation), never in the content layer | Apple Materials guidance | Apple text |
 | Standard materials for the content layer: ultra-thin, thin, regular (default), thick | Apple Materials guidance | Apple text |
 | Concentric corners: inner radius = outer radius − padding, clamped at 0 | Apple Layout guidance | Apple text |
+| Continuous (squircle) curvature on large radii: `.continuous` natively, `corner-shape: squircle` on the web | Apple Layout guidance (system shapes); web property per CSS Backgrounds 4 | Apple text (native) / Skill suggestion (web opt-in) |
 
 ## Web performance budget
 
@@ -76,7 +77,7 @@ In the repository, `scripts/contrast.mjs --tokens` fails if the two differ.
 | Value | Class | Note |
 | --- | --- | --- |
 | Spacing scale: 4, 8, 12, 16, 20, 24 px | Skill suggestion | Apple gives no spacing scale. |
-| Radii: 8, 16, 28 px; pills 999px | Skill suggestion | The concentric rule itself is Apple text (see above). |
+| Radii: 8, 16, 28 px; pills 999px; squircle curvature at 16px and up | Skill suggestion | The concentric rule itself is Apple text (see above). |
 | Motion: 0.2 s press, `cubic-bezier(0.22, 1, 0.36, 1)` | Skill suggestion | Animate `transform` and `opacity` only. Reduce Motion must still work. |
 
 ## Not verifiable here

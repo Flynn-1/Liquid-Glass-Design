@@ -1,7 +1,7 @@
 ---
 name: liquid-glass-design
 description: Designs, builds, reviews, and audits Liquid Glass interfaces — Apple's translucent glass material — on native Apple platforms (SwiftUI, UIKit, AppKit) and on the web (HTML, CSS, React, Tailwind with backdrop-filter), plus Flutter, React Native, Tauri, and Electron approximations. Use whenever the user mentions Liquid Glass, glassmorphism, frosted glass, blur, translucent bars, iOS 26 or macOS 26 style, glass navigation bars, floating toolbars, capsules, glass sheets or dialogs, or glassEffect, or wants an Apple-like translucent UI, even if they don't say "Liquid Glass". Enforces layer separation, performance budgets, opaque fallbacks, and accessibility. Do not use for data tables, long lists or content-layer styling with no glass, or for brands that are not Apple-like.
-version: 4.1.0
+version: 4.2.0
 ---
 
 # Liquid Glass Design
@@ -87,7 +87,7 @@ for web targets (or both). Unless the app is SwiftUI, UIKit, or AppKit, also loa
 1. **Content first, clear hierarchy.** The most important content stays in focus. Glass belongs on the functional layer: navigation, toolbars, grouped action capsules, segmented controls, search pills, primary actions, sheets, popovers, toasts. The content layer (lists, tables, cards, body text, media) stays clean and uses no glass. One prominent action per view.
 2. **Never glass on glass.** Don't stack glass surfaces or put glass on every row, cell, or card.
 3. **Restrained color.** Be judicious with color in controls and navigation so content can show through. Reserve a tint or prominent fill for the single primary action and the selected state; let content supply the color.
-4. **Concentric geometry.** Inner radius = outer radius − padding (clamped at 0). Pills and capsules are fully rounded. Group related actions in one capsule; separate distinct groups with space.
+4. **Concentric squircle geometry.** Inner radius = outer radius − padding (clamped at 0). Use continuous (squircle) corners — Apple's `.continuous` style natively, `corner-shape: squircle` on the web where supported — never plain circular arcs on large radii. Pills and capsules are fully rounded. Group related actions in one capsule; separate distinct groups with space.
 5. **Standard iconography and predictable placement.** Icon-only controls need accessible names. Keep navigation, search, and the primary action in the same place on every screen and breakpoint. Don't mix icon-only and text buttons in one shared glass surface.
 6. **Legibility beats effect.** If text can't meet contrast over a busy backdrop, raise opacity rather than shrinking or lightening text.
 7. **Accessibility is mandatory.** Respect Reduce Transparency, Increase Contrast, Reduce Motion, and dark mode. Surfaces must become solid and legible under each.
@@ -146,7 +146,7 @@ Distilled from `liquid-glass.md` and `native-apple.md`:
 Rules, distilled from `liquid-glass.md`, `tokens.md`, and `web.md`:
 
 - One color means one thing. The material itself has no inherent color; it takes on the content behind it. Labels stay monochrome over colorful content.
-- Concentric corners everywhere: inner radius = outer radius − padding, clamped at 0. Pills and capsules are fully rounded. Related actions group in one capsule; distinct groups separate with space.
+- Concentric squircle corners everywhere: inner radius = outer radius − padding, clamped at 0, with continuous (squircle) curves — `.continuous` natively, `corner-shape: squircle` on the web where supported. Pills and capsules are fully rounded. Related actions group in one capsule; distinct groups separate with space.
 - Typography stays on the system stack, scales with the person's setting, and still reads at the largest sizes. Tabular numbers for metrics and timestamps.
 
 Then the craft lens:

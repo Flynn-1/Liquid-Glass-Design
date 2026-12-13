@@ -180,7 +180,20 @@ Static gradients only. Never animate them.
 
 ## Geometry
 
-Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
+Concentric squircle corners: innerRadius = outerRadius − padding, clamped at 0, with continuous (squircle) curvature on large radii. Apple's system shapes are superellipse-like — fuller near the corner than a circular arc. On the web, opt in progressively:
+
+```css
+.squircle {
+  border-radius: 28px;
+}
+@supports (corner-shape: squircle) {
+  .squircle {
+    corner-shape: squircle;
+  }
+}
+```
+
+`corner-shape: squircle` is supported in Chromium 139+; elsewhere the circular `border-radius` remains the fallback, which is acceptable. Never fake a squircle with SVG masks or clip paths on glass surfaces — the mask costs a second raster pass and breaks the blur budget. Pills and capsules (`border-radius: 999px`) are true circles and need no squircle.
 
 | Outer radius | Padding | Inner radius |
 |---|---|---|
@@ -188,7 +201,7 @@ Concentric corners: innerRadius = outerRadius − padding, clamped at 0.
 | 20px | 8px | 12px |
 | 16px | 8px | 8px |
 
-- Spacing scale: 4, 8, 12, 16, 20, 24px. Pills use `border-radius: 999px`.
+- Spacing scale: 4, 8, 12, 16, 20, 24px. Pills use `border-radius: 999px`. Large radii (16px and up) use squircle curvature where supported; small radii and true circles stay circular.
 - Group related actions in one capsule; separate distinct groups with spacing; the primary CTA gets its own prominent pill at the trailing edge. Do not mix icon-only and text buttons in one shared glass background.
 - Inset sheets float from viewport edges with safe-area padding: `inset: max(16px, env(safe-area-inset-top))` etc. per edge.
 - Edge-to-edge content: let content extend under floating bars; add `scroll-padding-top` so nothing is hidden.

@@ -1,7 +1,7 @@
 # Liquid Glass Design
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Skill Version](https://img.shields.io/badge/skill-v4.1.0-blue.svg)](SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v4.2.0-blue.svg)](SKILL.md)
 
 An AI agent skill for designing, building, reviewing, and auditing **Liquid Glass** interfaces — Apple's translucent glass material — on native Apple platforms, on the web, and in cross-platform frameworks.
 
